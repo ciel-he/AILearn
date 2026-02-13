@@ -1,0 +1,33 @@
+:root {
+  --primary-color: #333;
+  --secondary-color: #666;
+  --accent-color: #ff6b6b;
+  --background-color: #f9f9f9;
+  --card-background: #ffffff;
+  --border-color: #333;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Sans MS', 'Marker Felt', cursive;
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  line-height: 1.6;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center center;
+}
+
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}

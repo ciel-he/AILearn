@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看世界 - 探索自然的奥秘</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景图容器 -->
+    <div class="bg-container"></div>
+    
+    <!-- 主要内容容器 -->
+    <div class="container">
+        <header>
+            <h1>看世界</h1>
+            <p>探索自然的奥秘，了解地球上的生命多样性</p>
+        </header>
+        
+        <!-- 导航栏 -->
+        <nav class="main-nav">
+            <ul>
+                <li><button class="nav-btn active" data-category="animals">动物</button></li>
+                <li><button class="nav-btn" data-category="plants">植物</button></li>
+                <li><button class="nav-btn" data-category="microorganisms">微生物</button></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <!-- 动物板块 -->
+            <section id="animals" class="category-section active">
+                <h2>动物世界</h2>
+                <p>探索地球上各种各样的动物，从哺乳动物到昆虫，从海洋生物到陆地生物</p>
+                <div class="creatures-grid" id="animals-grid">
+                    <!-- 动物将在这里动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 植物板块 -->
+            <section id="plants" class="category-section">
+                <h2>植物王国</h2>
+                <p>了解地球上的植物多样性，从高大的树木到微小的苔藓，从鲜艳的花朵到珍稀的蕨类</p>
+                <div class="creatures-grid" id="plants-grid">
+                    <!-- 植物将在这里动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 微生物板块 -->
+            <section id="microorganisms" class="category-section">
+                <h2>微生物世界</h2>
+                <p>探索微观世界中的生命，从细菌到真菌，从病毒到原生生物</p>
+                <div class="creatures-grid" id="microorganisms-grid">
+                    <!-- 微生物将在这里动态生成 -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2026 看世界 - 探索自然的奥秘</p>
+        </footer>
+    </div>
+    
+    <!-- 生物详情模态框 -->
+    <div id="creature-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-creature"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

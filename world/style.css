@@ -1,0 +1,523 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 背景图容器 */
+.bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20nature%20landscape%2C%20green%20forest%20with%20sunlight%20filtering%20through%20trees%2C%20peaceful%20atmosphere%2C%20high%20quality%20photography&image_size=landscape_16_9') no-repeat center center fixed;
+    background-size: cover;
+    z-index: -2;
+}
+
+.bg-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 255, 240, 0.9) 50%, rgba(255, 255, 255, 0.8) 100%);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 255, 240, 0.95) 100%);
+    border-radius: 20px;
+    box-shadow: 0 12px 48px rgba(0, 100, 50, 0.1), 0 0 30px rgba(0, 150, 100, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 150, 100, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(0, 150, 100, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: header-shine 6s ease-in-out infinite;
+}
+
+@keyframes header-shine {
+    0%, 100% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    50% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: #2c5234;
+    margin-bottom: 15px;
+    text-shadow: 0 0 30px rgba(0, 150, 100, 0.3), 0 0 60px rgba(0, 150, 100, 0.1);
+    font-weight: bold;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 1;
+}
+
+header p {
+    font-size: 1.5rem;
+    color: #4a7c59;
+    text-shadow: 0 0 20px rgba(0, 150, 100, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* 导航栏样式 */
+.main-nav {
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 255, 240, 0.95) 100%);
+    border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(0, 100, 50, 0.1), 0 0 20px rgba(0, 150, 100, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 150, 100, 0.2);
+    padding: 10px;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4a7c59;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn:hover {
+    color: #2c5234;
+    background: rgba(0, 150, 100, 0.1);
+    border-color: rgba(0, 150, 100, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 150, 100, 0.2);
+}
+
+.nav-btn.active {
+    color: white;
+    background: linear-gradient(135deg, #2c5234 0%, #4a7c59 100%);
+    border-color: #2c5234;
+    box-shadow: 0 8px 24px rgba(0, 100, 50, 0.3);
+}
+
+/* 板块样式 */
+.category-section {
+    display: none;
+    margin-bottom: 40px;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 255, 240, 0.95) 100%);
+    border-radius: 20px;
+    box-shadow: 0 12px 48px rgba(0, 100, 50, 0.1), 0 0 30px rgba(0, 150, 100, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 150, 100, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.category-section.active {
+    display: block;
+    animation: fade-in 0.6s ease-out forwards;
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.category-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 150, 100, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(0, 150, 100, 0.05) 0%, transparent 50%);
+    z-index: 0;
+}
+
+.category-section h2 {
+    font-size: 2.5rem;
+    color: #2c5234;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(0, 150, 100, 0.3), 0 0 60px rgba(0, 150, 100, 0.1);
+    font-weight: bold;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+.category-section p {
+    font-size: 1.2rem;
+    color: #4a7c59;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+/* 生物卡片网格 */
+.creatures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 生物卡片样式 */
+.creature-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 255, 240, 0.95) 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0, 100, 50, 0.1), 0 0 30px rgba(0, 150, 100, 0.05);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0, 150, 100, 0.2);
+    backdrop-filter: blur(5px);
+    position: relative;
+}
+
+.creature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 16px 64px rgba(0, 100, 50, 0.15), 0 0 40px rgba(0, 150, 100, 0.1);
+    border-color: rgba(0, 150, 100, 0.4);
+}
+
+.creature-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(0, 150, 100, 0.2);
+}
+
+.creature-info {
+    padding: 20px;
+}
+
+.creature-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c5234;
+    text-shadow: 0 0 20px rgba(0, 150, 100, 0.3);
+}
+
+.creature-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4a7c59;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.creature-category {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #6b9b78;
+    background: rgba(0, 150, 100, 0.1);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* 卡片出现时的特效 */
+.creature-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 150, 100, 0.3) 0%, rgba(0, 150, 100, 0) 70%);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    animation: card-glow 1s ease-out forwards;
+}
+
+@keyframes card-glow {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 255, 240, 0.98) 100%);
+    margin: 10% auto;
+    padding: 40px;
+    border: 1px solid rgba(0, 150, 100, 0.3);
+    width: 80%;
+    max-width: 800px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 16px 64px rgba(0, 150, 100, 0.2), 0 0 40px rgba(0, 150, 100, 0.1);
+    backdrop-filter: blur(15px);
+    animation: modal-fade-in 0.4s ease-out forwards;
+    overflow: hidden;
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 150, 100, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(0, 150, 100, 0.05) 0%, transparent 50%);
+    z-index: 0;
+}
+
+@keyframes modal-fade-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+        box-shadow: 0 0 0 rgba(0, 150, 100, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        box-shadow: 0 16px 64px rgba(0, 150, 100, 0.2), 0 0 40px rgba(0, 150, 100, 0.1);
+    }
+}
+
+.close {
+    color: #4a7c59;
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 30px rgba(0, 150, 100, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.close:hover,
+.close:focus {
+    color: #2c5234;
+    text-decoration: none;
+    cursor: pointer;
+    transform: rotate(90deg) scale(1.2);
+    text-shadow: 0 0 40px rgba(0, 150, 100, 0.5);
+}
+
+#modal-creature {
+    position: relative;
+    z-index: 1;
+}
+
+#modal-creature .creature-image {
+    width: 100%;
+    height: 400px;
+    border-radius: 15px;
+    box-shadow: 0 12px 48px rgba(0, 100, 50, 0.2), 0 0 30px rgba(0, 150, 100, 0.1);
+    border: 1px solid rgba(0, 150, 100, 0.3);
+    margin-bottom: 30px;
+}
+
+#modal-creature .creature-name {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #2c5234;
+    text-shadow: 0 0 30px rgba(0, 150, 100, 0.3), 0 0 60px rgba(0, 150, 100, 0.1);
+}
+
+#modal-creature .creature-category {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+#modal-creature .creature-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #4a7c59;
+    margin-bottom: 30px;
+    display: block;
+    -webkit-line-clamp: unset;
+}
+
+/* 视频容器 */
+.video-container {
+    margin-top: 30px;
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 12px 48px rgba(0, 100, 50, 0.1), 0 0 30px rgba(0, 150, 100, 0.05);
+    border: 1px solid rgba(0, 150, 100, 0.2);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    header p {
+        font-size: 1.2rem;
+    }
+    
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .nav-btn {
+        width: 200px;
+        text-align: center;
+    }
+    
+    .category-section {
+        padding: 20px;
+    }
+    
+    .category-section h2 {
+        font-size: 1.8rem;
+    }
+    
+    .creatures-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        margin: 20% auto;
+    }
+    
+    #modal-creature .creature-image {
+        height: 200px;
+    }
+    
+    #modal-creature .creature-name {
+        font-size: 1.8rem;
+    }
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 255, 240, 0.95) 100%);
+    border-radius: 20px;
+    box-shadow: 0 12px 48px rgba(0, 100, 50, 0.1), 0 0 30px rgba(0, 150, 100, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 150, 100, 0.2);
+    color: #4a7c59;
+    text-shadow: 0 0 20px rgba(0, 150, 100, 0.2);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(0, 150, 100, 0.05) 0%, transparent 50%);
+    z-index: 0;
+}
+
+footer p {
+    position: relative;
+    z-index: 1;
+}
